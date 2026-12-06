@@ -71,7 +71,7 @@ void SIM800LArduino::endLine() {
 void SIM800LArduino::receive(char c) {
   if (c == '\r' || c == '\n') {
     if (_lineLen) endLine();
-  } else if (_lineLen + 1 >= sizeof(_line)) {
+  } else if ((size_t)_lineLen + 1U >= sizeof(_line)) {
     _lineLen = 0;
     _line[0] = '\0';
     _result = BUFFER_OVERFLOW;
