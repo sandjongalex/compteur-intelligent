@@ -1,0 +1,8 @@
+SIM800LArduino	KEYWORD1
+send	KEYWORD2
+poll	KEYWORD2
+simState	KEYWORD2
+registration	KEYWORD2
+signalRSSI	KEYWORD2
+signalBER	KEYWORD2
+signalDbm	KEYWORD2
