@@ -1,0 +1,22 @@
+name: Build and test SIM800L Arduino library
+on:
+  push:
+    paths:
+      - 'libraries/SIM800L_Arduino/**'
+      - '.github/workflows/test-sim800l.yml'
+  workflow_dispatch:
+
+jobs:
+  test-cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile host C++11 and run tests
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror \
+            -Ilibraries/SIM800L_Arduino/tests/host \
+            -Ilibraries/SIM800L_Arduino/src \
+            libraries/SIM800L_Arduino/src/SIM800L_Arduino.cpp \
+            libraries/SIM800L_Arduino/tests/host/test_sim800l.cpp \
+            -o /tmp/test-sim800l
+          /tmp/test-sim800l
