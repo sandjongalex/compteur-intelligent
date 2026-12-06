@@ -20,3 +20,32 @@ jobs:
             libraries/SIM800L_Arduino/tests/host/test_sim800l.cpp \
             -o /tmp/test-sim800l
           /tmp/test-sim800l
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install Arduino AVR core
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+
+      - name: Compile all four Arduino Uno examples
+        run: |
+          mkdir -p "$HOME/Arduino/libraries"
+          cp -R libraries/SIM800L_Arduino "$HOME/Arduino/libraries/SIM800L_Arduino"
+          for sketch in "$HOME"/Arduino/libraries/SIM800L_Arduino/examples/*; do
+            arduino-cli compile --fqbn arduino:avr:uno "$sketch"
+          done
+
+      - name: Create installable ZIP archive
+        run: |
+          cd libraries
+          zip -r "$GITHUB_WORKSPACE/SIM800L_Arduino_v0.1.0.zip" SIM800L_Arduino \
+            -x 'SIM800L_Arduino/tests/*'
+
+      - name: Upload Arduino ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIM800L_Arduino_v0.1.0
+          path: SIM800L_Arduino_v0.1.0.zip
+          retention-days: 30
